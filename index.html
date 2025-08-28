@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arunikkaa S — Portfolio</title>
+  <meta name="description" content="Portfolio of Arunikkaa Sivakumar — projects, skills, resume, and contact." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧿</text></svg>">
+  <style>
+    :root {
+      --bg: #0f172a;         /* slate-900 */
+      --panel: #111827ee;    /* gray-900 */
+      --text: #e5e7eb;       /* gray-200 */
+      --muted: #94a3b8;      /* slate-400 */
+      --brand: #22d3ee;      /* cyan-400 */
+      --accent: #a78bfa;     /* violet-400 */
+      --card: #0b1224;       /* deep navy */
+      --ring: #334155;       /* slate-700 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; scroll-behavior:smooth; background: radial-gradient(1200px 800px at 10% 10%, #111827, #0b1224 40%, #0a0f1f); }
+    body { color: var(--text); font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji'; }
+
+    /* --- Layout --- */
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    section { padding: 80px 0; position: relative; }
+    .section-title { font-size: clamp(24px, 4vw, 36px); letter-spacing:.3px; margin: 0 0 18px; }
+    .section-subtitle { color: var(--muted); margin:0 0 32px; }
+    .pill { display:inline-block; padding: 6px 12px; border:1px solid var(--ring); border-radius:999px; color: var(--muted); font-size: 14px; }
+
+    /* --- Nav --- */
+    .nav { position: sticky; top:0; z-index: 50; backdrop-filter: blur(6px); background: linear-gradient( to right, rgba(2,6,23,.85), rgba(15,23,42,.65)); border-bottom: 1px solid #1f2937; }
+    .nav .inner { display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:8px; }
+    .brand { font-weight:700; letter-spacing:.6px; display:flex; align-items:center; gap:10px; }
+    .brand .dot { width:10px; height:10px; background: var(--brand); border-radius:50%; box-shadow: 0 0 18px var(--brand); }
+    .nav a { color: var(--text); text-decoration:none; opacity:.85; }
+    .nav a:hover { opacity:1; }
+    .nav .links { display:flex; gap:18px; align-items:center; }
+    .theme-toggle { border:1px solid var(--ring); background:transparent; color:var(--text); border-radius:10px; padding:8px 10px; cursor:pointer; }
+    .menu { display:none; }
+    @media (max-width: 740px){
+      .links { display:none; }
+      .menu { display:inline-flex; border:1px solid var(--ring); background:transparent; color:var(--text); border-radius:10px; padding:8px 10px; }
+      .drawer { display:none; position:fixed; inset:0; background:rgba(2,6,23,.95); padding:24px; }
+      .drawer.open { display:block; }
+      .drawer a { display:block; padding:14px 0; border-bottom:1px solid #1f2937; }
+    }
+
+    /* --- Hero --- */
+    .hero { padding: 80px 0 40px; }
+    .hero .grid { display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; align-items:center; }
+    .hero h1 { font-size: clamp(32px, 6vw, 56px); margin:0 0 8px; line-height:1.1; }
+    .hero p.lead { color: var(--muted); margin: 0 0 20px; font-size: clamp(16px, 2.6vw, 18px); }
+    .badges { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 20px; }
+    .badge { background: linear-gradient(135deg, rgba(34,211,238,.15), rgba(167,139,250,.15)); border:1px solid var(--ring); padding:8px 12px; border-radius:999px; font-size:14px; color: var(--text); }
+    .cta { display:flex; gap:12px; margin-top:10px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; border:1px solid var(--ring); background: #0b1224; color: var(--text); text-decoration:none; box-shadow: var(--shadow); }
+    .btn.primary { background: linear-gradient(135deg, #22d3ee, #a78bfa); color: #0b1224; border:0; font-weight:700; }
+    .btn:hover { transform: translateY(-1px); }
+    .glass { background: linear-gradient(180deg, rgba(15,23,42,.7), rgba(2,6,23,.6)); border:1px solid var(--ring); border-radius:20px; padding:14px; box-shadow: var(--shadow); }
+    .hero .card { height: 280px; display:grid; place-items:center; text-align:center; }
+    @media (max-width: 900px){ .hero .grid { grid-template-columns:1fr; } }
+
+    /* --- Skills --- */
+    .chips { display:flex; flex-wrap:wrap; gap:10px; }
+    .chip { padding:10px 12px; background:#0b1224; border:1px solid var(--ring); border-radius:12px; }
+    .chip.small { font-size: 13px; color: var(--muted); }
+
+    /* --- Projects --- */
+    .filters { display:flex; gap:8px; flex-wrap:wrap; margin: 0 0 18px; }
+    .filter { border:1px solid var(--ring); background:transparent; color:var(--text); border-radius:999px; padding:8px 12px; cursor:pointer; }
+    .filter.active { background: linear-gradient(135deg, rgba(34,211,238,.18), rgba(167,139,250,.18)); }
+    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap:18px; }
+    .project { grid-column: span 6; background: linear-gradient(180deg, rgba(11,18,36,.85), rgba(2,6,23,.85)); border:1px solid var(--ring); border-radius:18px; overflow:hidden; box-shadow: var(--shadow); transition:.2s; }
+    .project:hover { transform: translateY(-2px); }
+    .project img { width:100%; height: 220px; object-fit:cover; display:block; }
+    .project .body { padding:14px; }
+    .project h3 { margin: 6px 0 6px; font-size: 20px; }
+    .tags { display:flex; gap:8px; flex-wrap:wrap; margin: 10px 0 14px; }
+    .tag { font-size:12px; padding:6px 10px; border:1px solid var(--ring); border-radius:999px; color: var(--muted); }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; }
+    @media (max-width: 900px){ .project { grid-column: span 12; } }
+
+    /* --- Resume --- */
+    .resume-frame { width: 100%; height: 680px; border:1px solid var(--ring); border-radius:16px; background:#0b1224; }
+    .resume-actions { display:flex; gap:12px; margin-top:12px; flex-wrap:wrap; }
+
+    /* --- Contact --- */
+    .contact-card { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+    .card { background:#0b1224; border:1px solid var(--ring); border-radius:16px; padding:16px; }
+    @media (max-width: 740px){ .contact-card { grid-template-columns: 1fr; } }
+
+    /* --- Reveal Animations --- */
+    .reveal { opacity:0; transform: translateY(16px); transition: .6s ease; }
+    .reveal.show { opacity:1; transform: none; }
+
+    /* --- Footer --- */
+    footer { padding: 30px 0 60px; color: var(--muted); text-align:center; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container inner">
+      <a href="#" class="brand"><span class="dot"></span> <span>Arunikkaa<span style="opacity:.75">.portfolio</span></span></a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">Theme</button>
+      </div>
+      <button class="menu" id="menuBtn" aria-label="Open menu">Menu</button>
+    </div>
+    <div class="drawer" id="drawer">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container grid">
+      <div>
+        <span class="pill">👋 Hi, I'm</span>
+        <h1>Arunikkaa Sivakumar</h1>
+        <p class="lead">Full‑stack developer and data enthusiast focused on building clean UI, reliable backends, and insightful dashboards.</p>
+        <div class="badges">
+          <span class="badge">MERN Stack</span>
+          <span class="badge">Power BI</span>
+          <span class="badge">JavaScript</span>
+          <span class="badge">SQL</span>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="#resume">Download Resume</a>
+          <a class="btn" href="https://github.com/Arunikkaa" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/arunikkaa-s-385b0933a/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="glass card">
+        <div>
+          <div class="pill">Currently exploring</div>
+          <h3 style="margin:6px 0 8px;">Medical e‑commerce &amp; analytics</h3>
+          <p class="section-subtitle" style="margin:0;">I like shipping fast, learning in public, and polishing UX details.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container reveal">
+      <h2 class="section-title">About</h2>
+      <p class="section-subtitle">I enjoy turning ideas into products — from database &amp; APIs to responsive UI and data visualizations.</p>
+      <p class="glass">I'm pursuing B.Sc. in Computer Systems and Design. I’ve worked with JavaScript, MongoDB, Express, React, Node.js, Power BI and more. I care about clean code, meaningful UX, and continuous learning.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container reveal">
+      <h2 class="section-title">Skills</h2>
+      <div class="chips">
+        <div class="chip">HTML</div>
+        <div class="chip">CSS</div>
+        <div class="chip">JavaScript</div>
+        <div class="chip">Node.js</div>
+        <div class="chip">Express</div>
+        <div class="chip">React</div>
+        <div class="chip">MongoDB</div>
+        <div class="chip">SQL</div>
+        <div class="chip">Power BI</div>
+        <div class="chip small">C</div>
+        <div class="chip small">Python (basics)</div>
+        <div class="chip small">Blender</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container reveal">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-subtitle">A snapshot of things I’ve built and shipped. Replace the images with your real screenshots.</p>
+
+      <div class="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="fullstack">Full‑stack</button>
+        <button class="filter" data-filter="dashboard">Dashboard</button>
+        <button class="filter" data-filter="webapp">Web App</button>
+      </div>
+
+      <div class="grid">
+        <!-- Medical Store Management System -->
+        <article class="project" data-tags="fullstack webapp">
+          <img src="assets/medical-store.png" alt="Medical Store Management System screenshot" loading="lazy" />
+          <div class="body">
+            <h3>Medical Store Management System</h3>
+            <p>Full‑stack app for managing inventory, sales, and customer orders with real‑time stock and expiry alerts.</p>
+            <div class="tags">
+              <span class="tag">MongoDB</span><span class="tag">Express</span><span class="tag">React</span><span class="tag">Node</span>
+              <span class="tag">JWT Auth</span>
+            </div>
+           
+          </div>
+        </article>
+
+        <!-- Recipe Gathering App -->
+        <article class="project" data-tags="webapp">
+          <img src="assets/recipe-gathering.png" alt="Recipe Gathering App screenshot" loading="lazy" />
+          <div class="body">
+            <h3>Recipe Gathering App</h3>
+            <p>Recipe‑sharing platform with search, filters, and favorites management.</p>
+            <div class="tags">
+              <span class="tag">React</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">JWT</span>
+            </div>
+            
+          </div>
+        </article>
+
+        <!-- HR Dashboard -->
+        <article class="project" data-tags="dashboard webapp">
+          <img src="assets/hr-dashboard.png" alt="HR Analysis Dashboard screenshot" loading="lazy" />
+          <div class="body">
+            <h3>HR Analysis Dashboard</h3>
+            <p>Interactive Power BI dashboard for HR insights including attrition, hiring trends, and performance analysis.</p>
+            <div class="tags">
+              <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Data Modeling</span>
+            </div>
+            
+          </div>
+        </article>
+
+        <!-- E‑Commerce App (MERN) -->
+        <article class="project" data-tags="fullstack webapp">
+          <img src="assets/ecommerce-mern.png" alt="E‑Commerce App (MERN) screenshot" loading="lazy" />
+          <div class="body">
+            <h3>E‑Commerce App (MERN Stack)</h3>
+            <p>Modern e‑commerce application with cart, checkout, and payment integration.</p>
+            <div class="tags">
+              <span class="tag">MongoDB</span><span class="tag">Express</span><span class="tag">React</span><span class="tag">Node</span>
+              
+            </div>
+           
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume">
+    <div class="container reveal">
+      <h2 class="section-title">Resume</h2>
+      <p class="section-subtitle">View below or download as PDF.</p>
+      <iframe class="resume-frame" src="resume/Arunikkaa_Resume.pdf#toolbar=0" title="Resume"></iframe>
+      <div class="resume-actions">
+        <a class="btn primary" href="resume/Arunikkaa_Resume.pdf" download>Download Resume</a>
+        <a class="btn" href="mailto:arunikkaa31@gmail.com">Email Me</a>
+        <a class="btn" href="https://www.linkedin.com/in/arunikkaa-s-385b0933a/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container reveal">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-card">
+        <div class="card">
+          <h3>Let’s build something</h3>
+          <p class="section-subtitle">Have an idea or feedback? I’d love to hear from you.</p>
+          <div class="chips">
+            <div class="chip">Tiruppur, Tamil Nadu</div>
+            <div class="chip">India</div>
+            <div class="chip">Pin: 641606</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Reach me at</h3>
+          <p class="section-subtitle">arunikkaa31@gmail.com • +91 9047761444</p>
+          <div class="cta">
+            <a class="btn" href="mailto:arunikkaa31@gmail.com">Send Email</a>
+            <a class="btn" href="tel:+919047761444">Call</a>
+            <a class="btn" href="https://github.com/Arunikkaa" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> Arunikkaa S — All rights reserved.</div>
+      <div style="margin-top:8px;">Last updated on August 26, 2025</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile drawer
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('drawer');
+    menuBtn?.addEventListener('click', () => drawer.classList.toggle('open'));
+    drawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+    // Theme toggle (simple light/dark)
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    function setTheme(mode) {
+      if(mode === 'light') {
+        root.style.setProperty('--bg', '#f8fafc');
+        root.style.setProperty('--panel', '#ffffffee');
+        root.style.setProperty('--text', '#0b1224');
+        root.style.setProperty('--muted', '#334155');
+        root.style.setProperty('--card', '#ffffff');
+        root.style.setProperty('--ring', '#e2e8f0');
+      } else {
+        root.style.setProperty('--bg', '#0f172a');
+        root.style.setProperty('--panel', '#111827ee');
+        root.style.setProperty('--text', '#e5e7eb');
+        root.style.setProperty('--muted', '#94a3b8');
+        root.style.setProperty('--card', '#0b1224');
+        root.style.setProperty('--ring', '#334155');
+      }
+      localStorage.setItem('theme', mode);
+    }
+    themeToggle?.addEventListener('click', () => {
+      const current = localStorage.getItem('theme') || 'dark';
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    setTheme(localStorage.getItem('theme') || 'dark');
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => entry.target.classList.toggle('show', entry.isIntersecting));
+    }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Project filtering
+    const filters = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.project');
+    filters.forEach(btn => btn.addEventListener('click', () => {
+      filters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const key = btn.dataset.filter;
+      cards.forEach(card => {
+        const tags = card.dataset.tags;
+        const show = key === 'all' || tags.includes(key);
+        card.style.display = show ? '' : 'none';
+      });
+    }));
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
